@@ -27,6 +27,7 @@ jobs:
         run: |
           set -euo pipefail
           make clean
+          make stage FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=roothide
           make before-package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=roothide
 
       - name: Validate and repackage

@@ -50,6 +50,8 @@ log show --last 30m --info --predicate 'subsystem == "com.colorblack.keyboardflo
 
 ```sh
 make clean
+make stage FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=roothide \
+  TARGET_CODESIGN=codesign TARGET_CODESIGN_FLAGS='--force --sign -'
 make before-package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=roothide \
   TARGET_CODESIGN=codesign TARGET_CODESIGN_FLAGS='--force --sign -'
 python3 Tools/repackage.py
