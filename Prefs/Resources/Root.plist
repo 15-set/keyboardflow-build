@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>键盘流畅度 0.1.0</string>
+			<key>footerText</key>
+			<string>面向 RootHide 的保守诊断与预热原型。只匹配 SpringBoard、微信、微信输入法主程序和微信输入法键盘扩展，不全局注入其他 App。</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>启用插件</string>
+			<key>key</key>
+			<string>Enabled</string>
+			<key>defaults</key>
+			<string>com.colorblack.keyboardflow</string>
+			<key>default</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>微信宿主预热</string>
+			<key>footerText</key>
+			<string>微信启动并进入前台后，只初始化一次 UITextInputMode 与 UIKeyboardImpl，不主动弹出键盘。可能减少第一次打开键盘的系统框架初始化开销，但不能替代键盘扩展自身的冷启动。关闭后需结束微信后台并重新打开。</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>预热微信键盘框架</string>
+			<key>key</key>
+			<string>HostPrewarmEnabled</string>
+			<key>defaults</key>
+			<string>com.colorblack.keyboardflow</string>
+			<key>default</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>微信输入法扩展计时</string>
+			<key>footerText</key>
+			<string>在独立的 com.tencent.wetype.keyboard 进程中记录 viewDidLoad、viewWillAppear、首次布局和 viewDidAppear 耗时，不读取或修改输入文字。宿主 App 屏蔽插件不等于扩展也被屏蔽，扩展能否注入仍以 RootHide 配置为准。</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>记录扩展生命周期</string>
+			<key>key</key>
+			<string>ExtensionMetricsEnabled</string>
+			<key>defaults</key>
+			<string>com.colorblack.keyboardflow</string>
+			<key>default</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>SpringBoard 计时</string>
+			<key>footerText</key>
+			<string>只观察 SpringBoard 自己收到的系统键盘通知，不 hook 微信输入法扩展。这里的数据主要覆盖锁屏等 SpringBoard 场景，不能代表微信内的键盘表现。</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>记录 SpringBoard 键盘通知</string>
+			<key>key</key>
+			<string>SpringBoardMetricsEnabled</string>
+			<key>defaults</key>
+			<string>com.colorblack.keyboardflow</string>
+			<key>default</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>日志</string>
+			<key>footerText</key>
+			<string>统一日志：/var/mobile/Library/Logs/KeyboardFlow.log。文件超过 512 KB 后轮转为 KeyboardFlow.old.log。日志只含进程、事件和耗时，不含输入内容。沙箱拒绝文件写入时仍可使用统一日志系统查看。</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>写入诊断日志</string>
+			<key>key</key>
+			<string>FileLoggingEnabled</string>
+			<key>defaults</key>
+			<string>com.colorblack.keyboardflow</string>
+			<key>default</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>能力边界</string>
+			<key>footerText</key>
+			<string>本版不包含通用越狱检测绕过、文件隐藏或 App 检测函数替换，也不承诺消除所有键盘卡顿。首次使用请先保留默认设置完成对照测试，再根据日志定位扩展冷启动或显示动画瓶颈。</string>
+		</dict>
+	</array>
+</dict>
+</plist>

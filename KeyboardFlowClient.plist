@@ -1,0 +1,9 @@
+{
+    Filter = {
+        Bundles = (
+            "com.tencent.xin",
+            "com.tencent.wetype",
+            "com.tencent.wetype.keyboard"
+        );
+    };
+}

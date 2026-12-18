@@ -1,0 +1,9 @@
+{
+    entry = {
+        bundle = "KeyboardFlowPrefs.bundle";
+        cell = PSLinkCell;
+        detail = KFRootListController;
+        isController = 1;
+        label = "键盘流畅度";
+    };
+}

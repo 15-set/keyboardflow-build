@@ -1,0 +1,49 @@
+name: build-keyboardflow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare Theos and signing tools
+        run: |
+          set -euo pipefail
+          brew install ldid-procursus 2>/dev/null || brew install ldid
+          brew install zstd
+          git clone --recursive --depth 1 https://github.com/theos/theos "$HOME/theos"
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+          xcrun --sdk iphoneos --show-sdk-version
+          xcrun --sdk iphoneos -f clang
+
+      - name: Build RootHide package
+        run: |
+          set -euo pipefail
+          make clean
+          make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=roothide
+
+      - name: Validate and repackage
+        run: |
+          set -euo pipefail
+          plutil -lint KeyboardFlowSpringBoard.plist KeyboardFlowClient.plist \
+            Prefs/Resources/Info.plist Prefs/Resources/Root.plist \
+            layout/Library/PreferenceLoader/Preferences/KeyboardFlow.plist
+          python3 Tools/repackage.py
+          while IFS= read -r -d '' binary; do
+            xcrun lipo -info "$binary"
+            file "$binary"
+          done < <(find dist/modules -type f \( -name '*.dylib' -o -name 'KeyboardFlowPrefs' \) -print0)
+
+      - name: Upload package and standalone modules
+        uses: actions/upload-artifact@v4
+        with:
+          name: keyboardflow-0.1.0
+          path: |
+            dist/*.deb
+            dist/modules/**
+          if-no-files-found: error
