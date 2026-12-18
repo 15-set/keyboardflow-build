@@ -163,6 +163,11 @@ def main() -> None:
     control_names = control_tar.getnames()
     control_member = "./control" if "./control" in control_names else "control"
     control_text = control_tar.extractfile(control_member).read().decode()
+    postinst_name = "./postinst" if "./postinst" in control_names else "postinst"
+    if postinst_name not in control_names:
+        raise SystemExit("Missing postinst maintainer script")
+    if not (control_tar.getmember(postinst_name).mode & 0o111):
+        raise SystemExit("postinst is not executable")
     if "Package: com.colorblack.keyboardflow" not in control_text:
         raise SystemExit("Unexpected package identifier")
     if "ws.hbang.common" in control_text:
@@ -185,8 +190,9 @@ def main() -> None:
                 validate_binary(path.name, blob)
             if path.suffix == ".plist" and path.name.startswith("KeyboardFlow"):
                 filters[path.name] = blob.decode()
-        if member.name.startswith("./") and not member.name.startswith("./var/jb/"):
-            if member.name not in (".", "./"):
+        normalized = member.name[2:] if member.name.startswith("./") else member.name
+        if normalized and normalized not in ("var", "var/jb"):
+            if not normalized.startswith("var/jb/"):
                 raise SystemExit(f"Non-RootHide payload path: {member.name}")
 
     missing = EXPECTED_BINARIES - found_binaries
