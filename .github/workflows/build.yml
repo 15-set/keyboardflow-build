@@ -11,10 +11,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Prepare Theos and signing tools
+      - name: Prepare Theos
+        timeout-minutes: 8
         run: |
           set -euo pipefail
-          brew install ldid-procursus 2>/dev/null || brew install ldid
+          export HOMEBREW_NO_AUTO_UPDATE=1
           brew install zstd
           git clone --recursive --depth 1 https://github.com/theos/theos "$HOME/theos"
           echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
@@ -22,6 +23,9 @@ jobs:
           xcrun --sdk iphoneos -f clang
 
       - name: Build RootHide package
+        env:
+          TARGET_CODESIGN: codesign
+          TARGET_CODESIGN_FLAGS: --force --sign -
         run: |
           set -euo pipefail
           make clean
