@@ -46,11 +46,11 @@ log show --last 30m --info --predicate 'subsystem == "com.colorblack.keyboardflo
 
 ## 构建
 
-需要 macOS、Xcode iPhoneOS SDK、Theos 和 zstd。使用 Apple clang 才能产出 arm64e ABI v2，二进制使用 macOS 自带 codesign 做 ad-hoc 签名。
+需要 macOS、Xcode iPhoneOS SDK 和 Theos。使用 Apple clang 才能产出 arm64e ABI v2，二进制使用 macOS 自带 codesign 做 ad-hoc 签名，deb 由 Python 标准库打包，不需要 Homebrew。
 
 ```sh
 make clean
-make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=roothide \
+make stage FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=roothide \
   TARGET_CODESIGN=codesign TARGET_CODESIGN_FLAGS='--force --sign -'
 python3 Tools/repackage.py
 ```

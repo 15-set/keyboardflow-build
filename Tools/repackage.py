@@ -148,10 +148,44 @@ def ar_entry(name: str, blob: bytes) -> bytes:
     return header.encode() + blob + (b"\n" if len(blob) % 2 else b"")
 
 
+def package_staging_directory() -> Path:
+    """Create an intermediate deb using only Python and Theos' staging tree."""
+    staging = ROOT / ".theos" / "_"
+    debian = staging / "DEBIAN"
+    if not (debian / "control").is_file():
+        raise SystemExit("No packages/*.deb and no valid .theos/_/DEBIAN/control")
+
+    def metadata(member: tarfile.TarInfo) -> tarfile.TarInfo:
+        member.mtime = 0
+        member.uid = member.gid = 0
+        member.uname = member.gname = ""
+        return member
+
+    control_buffer = io.BytesIO()
+    with tarfile.open(fileobj=control_buffer, mode="w", format=tarfile.USTAR_FORMAT) as archive:
+        archive.add(debian, arcname=".", recursive=True, filter=metadata)
+
+    data_buffer = io.BytesIO()
+    with tarfile.open(fileobj=data_buffer, mode="w", format=tarfile.USTAR_FORMAT) as archive:
+        for child in staging.iterdir():
+            if child.name == "DEBIAN":
+                continue
+            archive.add(child, arcname="./" + child.name, recursive=True, filter=metadata)
+
+    packages = ROOT / "packages"
+    packages.mkdir(exist_ok=True)
+    output = packages / "staged.deb"
+    raw = b"!<arch>\n" + ar_entry("debian-binary", b"2.0\n")
+    raw += ar_entry("control.tar.gz", gzip.compress(control_buffer.getvalue(), 9, mtime=0))
+    raw += ar_entry("data.tar.gz", gzip.compress(data_buffer.getvalue(), 9, mtime=0))
+    output.write_bytes(raw)
+    return output
+
+
 def main() -> None:
     packages = sorted((ROOT / "packages").glob("*.deb"), key=os.path.getmtime)
     if not packages:
-        raise SystemExit("No Theos deb found under packages/")
+        packages = [package_staging_directory()]
     source_path = packages[-1]
     raw = source_path.read_bytes()
     order, members = ar_entries(raw)

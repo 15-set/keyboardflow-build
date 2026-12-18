@@ -12,11 +12,9 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Prepare Theos
-        timeout-minutes: 8
+        timeout-minutes: 5
         run: |
           set -euo pipefail
-          export HOMEBREW_NO_AUTO_UPDATE=1
-          brew install zstd
           git clone --recursive --depth 1 https://github.com/theos/theos "$HOME/theos"
           echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
           xcrun --sdk iphoneos --show-sdk-version
@@ -29,7 +27,7 @@ jobs:
         run: |
           set -euo pipefail
           make clean
-          make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=roothide
+          make stage FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=roothide
 
       - name: Validate and repackage
         run: |
