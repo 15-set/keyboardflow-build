@@ -15,7 +15,7 @@ jobs:
         timeout-minutes: 5
         run: |
           set -euo pipefail
-          git clone --recursive --depth 1 https://github.com/theos/theos "$HOME/theos"
+          git clone --recursive --depth 1 https://github.com/roothide/theos "$HOME/theos"
           echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
           xcrun --sdk iphoneos --show-sdk-version
           xcrun --sdk iphoneos -f clang
@@ -27,7 +27,7 @@ jobs:
         run: |
           set -euo pipefail
           make clean
-          make stage FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=roothide
+          make before-package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=roothide
 
       - name: Validate and repackage
         run: |

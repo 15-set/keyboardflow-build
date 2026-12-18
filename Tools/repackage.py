@@ -210,6 +210,10 @@ def main() -> None:
     if not version_match:
         raise SystemExit("Missing package version")
     version = version_match.group(1)
+    architecture_match = re.search(r"^Architecture:\s*(\S+)", control_text, re.MULTILINE)
+    if not architecture_match or architecture_match.group(1) != "iphoneos-arm64e":
+        raise SystemExit("RootHide packages must use Architecture: iphoneos-arm64e")
+    architecture = architecture_match.group(1)
 
     found_binaries = set()
     payload: dict[str, tuple[tarfile.TarInfo, bytes]] = {}
@@ -225,8 +229,8 @@ def main() -> None:
             if path.suffix == ".plist" and path.name.startswith("KeyboardFlow"):
                 filters[path.name] = blob.decode()
         normalized = member.name[2:] if member.name.startswith("./") else member.name
-        if normalized and normalized not in ("var", "var/jb"):
-            if not normalized.startswith("var/jb/"):
+        if normalized and normalized != "Library":
+            if not normalized.startswith("Library/"):
                 raise SystemExit(f"Non-RootHide payload path: {member.name}")
 
     missing = EXPECTED_BINARIES - found_binaries
@@ -266,7 +270,7 @@ def main() -> None:
         "data.tar.gz",
         gzip.compress(normalize_tar(decompress(members[data_name])), 9, mtime=0),
     )
-    output = dist / f"com.colorblack.keyboardflow_{version}_iphoneos-arm64.deb"
+    output = dist / f"com.colorblack.keyboardflow_{version}_{architecture}.deb"
     output.write_bytes(rebuilt)
 
     check_order, check_members = ar_entries(output.read_bytes())

@@ -50,9 +50,9 @@ log show --last 30m --info --predicate 'subsystem == "com.colorblack.keyboardflo
 
 ```sh
 make clean
-make stage FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=roothide \
+make before-package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=roothide \
   TARGET_CODESIGN=codesign TARGET_CODESIGN_FLAGS='--force --sign -'
 python3 Tools/repackage.py
 ```
 
-`Tools/repackage.py` 会检查 arm64、arm64e ABI v2、代码签名块、`/var/jb` 安装前缀和精确 Bundle 过滤器，并生成使用 `control.tar.gz` / `data.tar.gz` 的 Sileo 兼容 deb。`dist/modules/` 同时保留独立 dylib、过滤器和设置 bundle，便于单独检查或手动部署。
+`Tools/repackage.py` 会检查 arm64、arm64e ABI v2、代码签名块、RootHide 的 `Library` 包根布局和精确 Bundle 过滤器，并生成使用 `control.tar.gz` / `data.tar.gz` 的 Sileo 兼容 deb。`dist/modules/` 同时保留独立 dylib、过滤器和设置 bundle，便于单独检查或手动部署。

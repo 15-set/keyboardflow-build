@@ -1,7 +1,7 @@
 Package: com.colorblack.keyboardflow
 Name: 键盘流畅度（RootHide）
 Version: 0.1.0
-Architecture: iphoneos-arm64
+Architecture: iphoneos-arm64e
 Description: 微信输入法键盘生命周期诊断、微信宿主键盘框架预热及 SpringBoard 独立诊断。
  只注入 com.apple.SpringBoard、com.tencent.xin 与 com.tencent.wetype.keyboard。
  不包含通用越狱检测绕过，不承诺消除第三方键盘扩展的全部冷启动卡顿。
