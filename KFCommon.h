@@ -13,7 +13,15 @@ typedef struct {
     BOOL fileLoggingEnabled;
 } KFSettings;
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 KFSettings KFGetSettings(void);
 void KFLog(NSString *format, ...) NS_FORMAT_FUNCTION(1, 2);
+
+#ifdef __cplusplus
+}
+#endif
 
 NS_ASSUME_NONNULL_END
