@@ -9,7 +9,6 @@
 typedef NS_ENUM(NSInteger, KFProcessKind) {
     KFProcessKindUnknown = 0,
     KFProcessKindWeChat,
-    KFProcessKindWeTypeApp,
     KFProcessKindWeTypeKeyboard
 };
 
@@ -21,9 +20,6 @@ static KFProcessKind KFCurrentProcessKind(void) {
     NSString *bundleIdentifier = NSBundle.mainBundle.bundleIdentifier.lowercaseString;
     if ([bundleIdentifier isEqualToString:@"com.tencent.xin"]) {
         return KFProcessKindWeChat;
-    }
-    if ([bundleIdentifier isEqualToString:@"com.tencent.wetype"]) {
-        return KFProcessKindWeTypeApp;
     }
     if ([bundleIdentifier isEqualToString:@"com.tencent.wetype.keyboard"]) {
         return KFProcessKindWeTypeKeyboard;
@@ -50,8 +46,7 @@ static KFProcessKind KFCurrentProcessKind(void) {
         [center addObserver:self selector:@selector(keyboardWillShow:) name:UIKeyboardWillShowNotification object:nil];
         [center addObserver:self selector:@selector(keyboardDidShow:) name:UIKeyboardDidShowNotification object:nil];
     }
-    KFLog(@"role=%@ event=loaded pid=%d version=0.1.0",
-          kind == KFProcessKindWeChat ? @"WeChatHost" : @"WeTypeApp", getpid());
+    KFLog(@"role=WeChatHost event=loaded pid=%d version=0.1.0", getpid());
 }
 
 - (void)applicationDidFinishLaunching:(NSNotification *)notification {

@@ -10,7 +10,7 @@
 			<key>label</key>
 			<string>键盘流畅度 0.1.0</string>
 			<key>footerText</key>
-			<string>面向 RootHide 的保守诊断与预热原型。只匹配 SpringBoard、微信、微信输入法主程序和微信输入法键盘扩展，不全局注入其他 App。</string>
+			<string>面向 RootHide 的保守诊断与预热原型。只匹配 SpringBoard、微信和微信输入法键盘扩展，不全局注入其他 App。</string>
 		</dict>
 		<dict>
 			<key>cell</key>

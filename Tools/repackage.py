@@ -24,7 +24,6 @@ EXPECTED_BINARIES = {
 }
 EXPECTED_CLIENT_BUNDLES = {
     "com.tencent.xin",
-    "com.tencent.wetype",
     "com.tencent.wetype.keyboard",
 }
 

@@ -8,7 +8,6 @@
 | --- | --- | --- |
 | KeyboardFlowSpringBoard.dylib | `com.apple.SpringBoard` | 记录 SpringBoard 自己收到的键盘 willShow / didShow / didHide 通知及耗时 |
 | KeyboardFlowClient.dylib | `com.tencent.xin` | 微信进入前台后延迟 2.5 秒，最多预热一次 `UITextInputMode` 和运行时可用的 `UIKeyboardImpl`；记录微信内键盘通知 |
-| KeyboardFlowClient.dylib | `com.tencent.wetype` | 只记录模块加载，不执行微信宿主预热 |
 | KeyboardFlowClient.dylib | `com.tencent.wetype.keyboard` | 记录 `viewDidLoad`、`viewWillAppear`、首次布局和 `viewDidAppear` 耗时 |
 | KeyboardFlowPrefs.bundle | 系统设置 | 总开关、宿主预热、扩展计时、SpringBoard 计时和文件日志开关 |
 
